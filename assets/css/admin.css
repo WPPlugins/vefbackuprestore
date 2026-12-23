@@ -1,0 +1,902 @@
+/**
+ * admin.css: look of every VEFbackupRestore admin screen.
+ *
+ * Presentation only. Colors follow the admin color scheme chosen by the user in WordPress
+ * (--wp-admin-theme-color); sizes are fluid and in rem. Loaded ONLY on the plugin's own screens.
+ */
+
+/* --- Tokens ------------------------------------------------------------------------------------ */
+.vefbr-admin {
+	--vefbr-accent: var(--wp-admin-theme-color, #2271b1);
+	--vefbr-space: clamp(.9rem, .6rem + 1.2vw, 1.5rem);
+	--vefbr-radius: .5rem;
+	--vefbr-border: #dcdcde;
+	--vefbr-muted: #50575e;
+	--vefbr-ok: #007017;
+	--vefbr-warn: #8a4b00;
+	--vefbr-bad: #b32d2e;
+	--vefbr-fs-xs: clamp(.75rem, .72rem + .1vw, .8rem);
+	--vefbr-fs-sm: clamp(.8125rem, .79rem + .1vw, .875rem);
+	--vefbr-fs-md: clamp(.875rem, .85rem + .12vw, .95rem);
+	--vefbr-fs-lg: clamp(1rem, .95rem + .25vw, 1.15rem);
+	--vefbr-title: color-mix(in srgb, var(--vefbr-accent) 72%, #000);
+}
+
+@supports (color: oklch(from red l c h)) {
+	.vefbr-admin {
+		--vefbr-title: oklch(from var(--vefbr-accent) min(l, .5) c h);
+	}
+}
+
+.vefbr-admin {
+	max-width: none;
+	font-size: var(--vefbr-fs-md);
+}
+
+/* --- Header ------------------------------------------------------------------------------------ */
+.vefbr-admin .vefbr-hero {
+	clear: both;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--vefbr-space);
+	margin: 2.25rem 0 0;
+	padding: clamp(.9rem, .6rem + 1.2vw, 1.5rem) clamp(1rem, .6rem + 1.6vw, 1.75rem);
+	color: #fff;
+	background:
+		radial-gradient(circle at 100% 0, rgba(255, 255, 255, .16), transparent 55%),
+		linear-gradient(135deg, color-mix(in srgb, var(--vefbr-accent) 82%, #000), var(--vefbr-accent));
+	border-radius: var(--vefbr-radius);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+
+.vefbr-admin .vefbr-hero--has-tabs {
+	border-radius: var(--vefbr-radius) var(--vefbr-radius) 0 0;
+}
+
+.vefbr-admin .vefbr-hero__logo {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+	height: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+	font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+	background: rgba(255, 255, 255, .18);
+	border-radius: .75rem;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+}
+
+.vefbr-admin .vefbr-hero__logo::before {
+	width: auto;
+	height: auto;
+	font-size: inherit;
+	line-height: 1;
+}
+
+.vefbr-admin .vefbr-hero__text {
+	flex: 1 1 16rem;
+	min-width: 0;
+}
+
+.vefbr-admin .vefbr-hero__brand {
+	margin: 0;
+	font-size: var(--vefbr-fs-xs);
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	opacity: .8;
+}
+
+.vefbr-admin .vefbr-hero__title {
+	margin: .1rem 0 .15rem;
+	padding: 0;
+	font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+	font-weight: 600;
+	line-height: 1.2;
+	color: inherit;
+}
+
+.vefbr-admin .vefbr-hero__description {
+	margin: 0;
+	max-width: 46rem;
+	font-size: var(--vefbr-fs-sm);
+	opacity: .92;
+}
+
+.vefbr-admin .vefbr-pill {
+	display: inline-block;
+	padding: .15rem .6rem;
+	font-size: var(--vefbr-fs-xs);
+	line-height: 1.6;
+	color: #fff;
+	background: rgba(255, 255, 255, .2);
+	border-radius: .25rem;
+}
+
+.vefbr-admin .vefbr-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .4rem;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.vefbr-admin .vefbr-pill--addon {
+	font-weight: 600;
+	color: #1d2327;
+	background: #fff;
+}
+
+/* --- Tabs (real links) -------------------------------------------------------------------------- */
+.vefbr-admin .vefbr-tabs {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: .15rem;
+	overflow-x: auto;
+	padding: 0 clamp(.5rem, .3rem + .8vw, 1rem);
+	background: #fff;
+	border: 1px solid var(--vefbr-border);
+	border-top: 0;
+	border-radius: 0 0 var(--vefbr-radius) var(--vefbr-radius);
+}
+
+.vefbr-admin .vefbr-tabs__item {
+	display: inline-flex;
+	align-items: center;
+	gap: .35rem;
+	padding: .7rem clamp(.6rem, .4rem + .8vw, 1rem);
+	font-size: var(--vefbr-fs-sm);
+	white-space: nowrap;
+	color: var(--vefbr-muted);
+	text-decoration: none;
+	border-bottom: 3px solid transparent;
+}
+
+.vefbr-admin .vefbr-tabs__item:hover,
+.vefbr-admin .vefbr-tabs__item:focus {
+	color: var(--vefbr-accent);
+}
+
+.vefbr-admin .vefbr-tabs__item.is-active {
+	color: var(--vefbr-title);
+	font-weight: 600;
+	border-bottom-color: var(--vefbr-accent);
+}
+
+.vefbr-admin .vefbr-tabs__item .dashicons {
+	font-size: 1.1rem;
+	width: 1.1rem;
+	height: 1.1rem;
+}
+
+/* --- Cards -------------------------------------------------------------------------------------- */
+.vefbr-admin .vefbr-card {
+	box-sizing: border-box;
+	margin: var(--vefbr-space) 0 0;
+	padding: var(--vefbr-space);
+	background: #fff;
+	border: 1px solid var(--vefbr-border);
+	border-radius: var(--vefbr-radius);
+}
+
+.vefbr-admin .vefbr-card__title {
+	margin: 0 0 .75rem;
+	padding: 0;
+	font-size: var(--vefbr-fs-lg);
+	color: var(--vefbr-title);
+}
+
+.vefbr-admin .vefbr-card h3 {
+	color: var(--vefbr-title);
+	font-size: var(--vefbr-fs-md);
+}
+
+.vefbr-admin .vefbr-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .6rem;
+	align-items: center;
+	margin-bottom: .75rem;
+}
+
+.vefbr-admin .vefbr-destinations {
+	margin: .5rem 0;
+	padding: 0;
+	list-style: none;
+}
+
+.vefbr-admin .vefbr-destinations li {
+	display: flex;
+	gap: .4rem;
+	align-items: flex-start;
+	margin: .25rem 0;
+	color: var(--vefbr-muted);
+}
+
+.vefbr-admin .vefbr-destinations code {
+	word-break: break-all;
+}
+
+.vefbr-admin .vefbr-next {
+	margin: .75rem 0 0;
+	color: var(--vefbr-muted);
+}
+
+.vefbr-admin .vefbr-muted {
+	color: var(--vefbr-muted);
+}
+
+.vefbr-admin .vefbr-error {
+	margin: .35rem 0 0;
+	color: var(--vefbr-bad);
+}
+
+.vefbr-admin .vefbr-danger {
+	color: var(--vefbr-bad);
+}
+
+/* --- Progress ----------------------------------------------------------------------------------- */
+.vefbr-admin .vefbr-bar {
+	height: .9rem;
+	overflow: hidden;
+	background: #f0f0f1;
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px var(--vefbr-border);
+}
+
+.vefbr-admin .vefbr-bar__fill {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--vefbr-accent) 75%, #000), var(--vefbr-accent));
+	border-radius: inherit;
+	transition: width .4s ease;
+}
+
+.vefbr-admin .vefbr-run__line {
+	margin: .6rem 0 .25rem;
+}
+
+.vefbr-admin .vefbr-run__done {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem .9rem;
+	margin: .9rem 0 .25rem;
+}
+
+.vefbr-admin .vefbr-run__done[hidden] {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vefbr-admin .vefbr-bar__fill {
+		transition: none;
+	}
+}
+
+/* --- Table -------------------------------------------------------------------------------------- */
+.vefbr-admin .vefbr-table-wrap {
+	overflow-x: auto;
+}
+
+.vefbr-admin .vefbr-table th,
+.vefbr-admin .vefbr-table td {
+	vertical-align: top;
+}
+
+.vefbr-admin .vefbr-row-actions {
+	min-width: 9rem;
+}
+
+.vefbr-admin .vefbr-row-actions > * {
+	margin-right: .6rem;
+}
+
+.vefbr-admin .vefbr-download-all {
+	white-space: nowrap;
+}
+
+.vefbr-admin .vefbr-files {
+	margin-top: .3rem;
+}
+
+.vefbr-admin .vefbr-inline {
+	display: inline;
+}
+
+.vefbr-admin .vefbr-files summary {
+	cursor: pointer;
+	color: var(--vefbr-accent);
+}
+
+.vefbr-admin .vefbr-files ul {
+	margin: .4rem 0;
+	padding-left: 1rem;
+}
+
+.vefbr-admin .vefbr-log {
+	max-height: 16rem;
+	overflow: auto;
+	margin: .5rem 0 0;
+	padding: .5rem;
+	font-size: var(--vefbr-fs-xs);
+	white-space: pre-wrap;
+	word-break: break-word;
+	background: #f6f7f7;
+	border: 1px solid var(--vefbr-border);
+	border-radius: .25rem;
+}
+
+/* --- Badges ------------------------------------------------------------------------------------- */
+.vefbr-admin .vefbr-badge {
+	display: inline-block;
+	margin: 0 .25rem .2rem 0;
+	padding: .05rem .5rem;
+	font-size: var(--vefbr-fs-xs);
+	line-height: 1.7;
+	color: var(--vefbr-muted);
+	background: #f0f0f1;
+	border-radius: .25rem;
+}
+
+.vefbr-admin .vefbr-badge--done,
+.vefbr-admin .vefbr-badge--sent,
+.vefbr-admin .vefbr-badge--ok {
+	color: var(--vefbr-ok);
+	background: #edfaef;
+}
+
+.vefbr-admin .vefbr-badge--failed,
+.vefbr-admin .vefbr-badge--unsent,
+.vefbr-admin .vefbr-badge--bad {
+	color: var(--vefbr-bad);
+	background: #fcf0f1;
+}
+
+.vefbr-admin .vefbr-badge--warn,
+.vefbr-admin .vefbr-badge--running {
+	color: var(--vefbr-warn);
+	background: #fcf9e8;
+}
+
+/* --- Forms and tooltips ------------------------------------------------------------------------- */
+.vefbr-admin .vefbr-form th {
+	width: 15rem;
+}
+
+.vefbr-admin .vefbr-subhead h3 {
+	margin: 1rem 0 0;
+}
+
+.vefbr-admin .vefbr-tip {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+	color: var(--vefbr-muted);
+	cursor: help;
+}
+
+.vefbr-admin .vefbr-tip .dashicons {
+	font-size: 1.1rem;
+	width: 1.1rem;
+	height: 1.1rem;
+}
+
+/* One bubble shared by every tooltip: the script places it in the viewport (never under the admin menu or the admin bar). */
+.vefbr-admin .vefbr-tip-bubble {
+	position: fixed;
+	z-index: 100000;
+	box-sizing: border-box;
+	isolation: isolate;
+	width: max-content;
+	max-width: min(22rem, calc(100vw - 2rem));
+	padding: .55rem .75rem;
+	font-size: var(--vefbr-fs-sm);
+	font-weight: 400;
+	line-height: 1.45;
+	color: #2b3035;
+	text-align: left;
+	background: #fff;
+	border-radius: .35rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .14);
+	overflow-wrap: anywhere;
+}
+
+/* Colours follow the admin colour scheme on their own: a pale wash and a fine edge of the highlight colour, laid over white (works in every browser). */
+.vefbr-admin .vefbr-tip-bubble::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 1px solid var(--vefbr-accent);
+	border-radius: inherit;
+	background: var(--vefbr-accent);
+	opacity: .13;
+}
+
+.vefbr-admin .vefbr-tip-bubble::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 1px solid var(--vefbr-accent);
+	border-radius: inherit;
+	opacity: .4;
+}
+
+.vefbr-admin .vefbr-tip:focus-visible {
+	outline: 2px solid var(--vefbr-accent);
+	outline-offset: 2px;
+	border-radius: 50%;
+}
+
+.vefbr-admin .vefbr-form-grid label {
+	display: block;
+	margin-bottom: .25rem;
+	font-weight: 600;
+}
+
+.vefbr-admin .vefbr-inline-form {
+	display: inline-block;
+	margin: 0 .75rem .5rem 0;
+}
+
+.vefbr-admin .vefbr-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem .75rem;
+	margin: 1rem 0 .5rem;
+}
+
+.vefbr-admin .vefbr-actions .vefbr-inline-form {
+	margin: 0;
+}
+
+.vefbr-admin .vefbr-radio {
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 0;
+}
+
+.vefbr-admin .vefbr-radio label {
+	display: block;
+	margin: .35rem 0;
+}
+
+.vefbr-admin .vefbr-copy {
+	display: inline-block;
+	padding: .35rem .6rem;
+	cursor: copy;
+	word-break: break-all;
+}
+
+/* --- Google Drive steps and folder browser ------------------------------------------------------ */
+.vefbr-admin .vefbr-step-no {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.7rem;
+	height: 1.7rem;
+	margin-right: .3rem;
+	font-size: var(--vefbr-fs-sm);
+	color: #fff;
+	background: var(--vefbr-accent);
+	border-radius: 50%;
+}
+
+.vefbr-admin .vefbr-howto summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--vefbr-accent);
+}
+
+.vefbr-admin .vefbr-gd__crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25rem;
+	align-items: center;
+	margin-bottom: .5rem;
+}
+
+.vefbr-admin .vefbr-gd__crumbs button {
+	padding: 0;
+	color: var(--vefbr-accent);
+	background: none;
+	border: 0;
+	cursor: pointer;
+	font: inherit;
+}
+
+.vefbr-admin .vefbr-gd__crumbs button:last-child {
+	color: var(--vefbr-title);
+	font-weight: 600;
+}
+
+.vefbr-admin .vefbr-gd__list {
+	max-height: 18rem;
+	margin: 0 0 .75rem;
+	padding: 0;
+	overflow: auto;
+	list-style: none;
+	border: 1px solid var(--vefbr-border);
+	border-radius: .35rem;
+}
+
+.vefbr-admin .vefbr-gd__list li {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin: 0;
+	padding: .45rem .7rem;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.vefbr-admin .vefbr-gd__list li:last-child {
+	border-bottom: 0;
+}
+
+.vefbr-admin .vefbr-gd__list button.vefbr-gd__open {
+	flex: 1;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	font: inherit;
+	color: var(--vefbr-title);
+}
+
+.vefbr-admin .vefbr-gd__open .dashicons {
+	vertical-align: text-bottom;
+}
+
+.vefbr-admin .vefbr-gd__list .vefbr-gd__empty {
+	color: var(--vefbr-muted);
+}
+
+.vefbr-admin .vefbr-gd__new {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin-bottom: .75rem;
+}
+
+.vefbr-admin [hidden] {
+	display: none !important;
+}
+
+.vefbr-admin .vefbr-sftp-identity {
+	margin: 0 0 1rem;
+	padding: .75rem 1rem;
+	background: color-mix(in srgb, var(--vefbr-border) 25%, transparent);
+	border-radius: var(--vefbr-radius);
+}
+
+.vefbr-admin .vefbr-sftp-identity code {
+	word-break: break-all;
+}
+
+.vefbr-admin .vefbr-gd__msg {
+	min-height: 1.4em;
+	margin: 0;
+}
+
+.vefbr-admin .vefbr-gd__msg.is-error {
+	color: var(--vefbr-bad);
+}
+
+.vefbr-admin .vefbr-gd__msg.is-ok {
+	color: var(--vefbr-ok);
+}
+
+@media (max-width: 782px) {
+	.vefbr-admin .vefbr-form th {
+		width: auto;
+	}
+
+	.vefbr-admin .vefbr-actions .button-hero {
+		width: 100%;
+		text-align: center;
+	}
+}
+
+/* Restore */
+.vefbr-admin .vefbr-dialog {
+	max-width: 560px;
+	width: calc(100% - 32px);
+	padding: 24px 28px;
+	border: 1px solid var(--vefbr-line, #c3c4c7);
+	border-radius: 4px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.vefbr-admin .vefbr-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.vefbr-admin .vefbr-dialog h2 {
+	margin-top: 0;
+	color: var(--vefbr-accent, #2271b1);
+}
+
+.vefbr-admin .vefbr-dialog__buttons {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+.vefbr-parts {
+	list-style: none;
+	margin: 0 0 12px;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.vefbr-parts li[hidden] {
+	display: none;
+}
+
+.vefbr-parts .description {
+	display: block;
+	margin-inline-start: 24px;
+}
+
+/* --- Quick connection ---------------------------------------------------------------------------- */
+.vefbr-admin .vefbr-relay-wait {
+	margin-left: .6rem;
+	color: var(--vefbr-muted);
+}
+
+.vefbr-admin .vefbr-card__title .dashicons {
+	margin-right: .15rem;
+	vertical-align: -.1rem;
+	color: var(--vefbr-accent);
+}
+
+/* --- License screen: cards, pills, invitation, about map ---------------------------------------- */
+
+/* "Where to find what": the five pages of the menu and their tabs. */
+.vefbr-admin .vefbr-about__map {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--vefbr-space);
+	margin: 0 0 var(--vefbr-space);
+}
+
+@media (max-width: 960px) {
+	.vefbr-admin .vefbr-about__map {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 540px) {
+	.vefbr-admin .vefbr-about__map {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.vefbr-admin .vefbr-about__map-item {
+	padding: calc(var(--vefbr-space) * .9);
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: .375rem;
+}
+
+.vefbr-admin .vefbr-about__map-item h4 {
+	display: flex;
+	align-items: center;
+	gap: .4rem;
+	margin: 0 0 .35rem;
+	font-size: var(--vefbr-fs-sm);
+}
+
+.vefbr-admin .vefbr-about__map-item h4 .dashicons {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.vefbr-admin .vefbr-about__map-item p {
+	margin: 0 0 .5rem;
+	font-size: var(--vefbr-fs-xs);
+	color: #50575e;
+}
+
+.vefbr-admin .vefbr-about__map-item ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.vefbr-admin .vefbr-about__map-item li {
+	margin: 0 0 .15rem;
+	font-size: var(--vefbr-fs-sm);
+}
+
+/* Licenses and versions: the lead, the cards of the two plugins and their status pills. */
+.vefbr-admin .vefbr-lic-lead {
+	margin: 0 0 var(--vefbr-space);
+	font-size: var(--vefbr-fs-sm);
+	color: #3c434a;
+}
+
+.vefbr-admin .vefbr-lic-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: .5rem;
+	padding: 1.2em 1.5em;
+	margin: 0 0 var(--vefbr-space);
+}
+
+.vefbr-admin .vefbr-lic-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: .5rem .75rem;
+	margin: 0 0 .75rem;
+}
+
+.vefbr-admin .vefbr-lic-card__head h2,
+.vefbr-admin .vefbr-lic-card__head h3 {
+	margin: 0;
+	padding: 0;
+}
+
+.vefbr-admin .vefbr-lic-card > :last-child {
+	margin-bottom: 0;
+}
+
+.vefbr-admin .vefbr-lic-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: .35em;
+	padding: .2em .8em;
+	border-radius: 2rem;
+	font-size: var(--vefbr-fs-xs);
+	font-weight: 600;
+	background: #f0f0f1;
+	color: #3c434a;
+}
+
+.vefbr-admin .vefbr-lic-pill--ok {
+	background: #d4e8d4;
+	color: #1e4620;
+}
+
+.vefbr-admin .vefbr-lic-pill--wait {
+	background: #fcefc7;
+	color: #5c4400;
+}
+
+.vefbr-admin .vefbr-lic-pill--bad {
+	background: #f7d9d9;
+	color: #7a1c1c;
+}
+
+.vefbr-admin .vefbr-lic-card .form-table {
+	margin-top: 0;
+}
+
+.vefbr-admin .vefbr-lic-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem;
+	margin: .75rem 0;
+}
+
+.vefbr-admin .vefbr-lic-card__actions form {
+	margin: 0;
+}
+
+/* License tab: details, registration form, invitation, status line and discount code. */
+.vefbr-admin .vefbr-lic-card__head h2 {
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+}
+
+.vefbr-admin .vefbr-lic-card__head h2 .dashicons {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 2rem;
+	height: 2rem;
+	font-size: 1.15rem;
+	color: var(--wp-admin-theme-color, #2271b1);
+	background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 10%, transparent);
+	border-radius: .5rem;
+}
+
+.vefbr-admin .vefbr-lic__details {
+	margin: .6rem 0;
+}
+
+.vefbr-admin .vefbr-lic__details th {
+	width: 9rem;
+	font-weight: 600;
+}
+
+.vefbr-admin .vefbr-lic__form input[type="email"] {
+	width: min(100%, 25rem);
+}
+
+.vefbr-admin .vefbr-lic-reminder {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .5rem .75rem;
+	margin: 0 0 1rem;
+	padding: .6rem 1rem;
+	background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 6%, #fff);
+	border: 1px solid color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 30%, #dcdcde);
+	border-radius: .25rem;
+}
+
+.vefbr-admin .vefbr-lic-reminder form {
+	margin: 0;
+}
+
+.vefbr-admin .vefbr-lic-reminder__text {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.vefbr-admin .vefbr-lic-reminder__text .dashicons,
+.vefbr-admin .vefbr-lic-status .dashicons {
+	flex: none;
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.vefbr-admin .vefbr-lic-reminder__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem;
+}
+
+.vefbr-admin .vefbr-lic-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .4rem;
+	margin: 0 0 1rem;
+}
+
+.vefbr-admin .vefbr-lic__code {
+	margin: .8rem 0;
+	padding: .75rem 1rem;
+	background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 8%, transparent);
+	border-radius: .5rem;
+}
+
+.vefbr-admin .vefbr-lic__code p {
+	margin: .25rem 0;
+}
+
+.vefbr-admin .vefbr-lic__sub {
+	margin: 1.5rem 0 .5rem;
+}
+
+.vefbr-admin .vefbr-about__title {
+	margin: var(--vefbr-space) 0 .75rem;
+	padding: 0 0 .4rem;
+	font-size: var(--vefbr-fs-lg);
+	color: var(--vefbr-title);
+	border-bottom: 2px solid var(--vefbr-accent);
+}
+
+/* A wrapper that carries the hint of a disabled button: the button itself does not receive the pointer. */
+.vefbr-admin .vefbr-hint-wrap {
+	display: inline-block;
+}
+
+.vefbr-admin .vefbr-hint-wrap > button:disabled {
+	pointer-events: none;
+}
