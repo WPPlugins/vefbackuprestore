@@ -5,7 +5,7 @@ Tags: backup, google-drive, dropbox, webdav, sftp
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +57,7 @@ A backup is restored on the site it was made on. The database views, triggers an
 
 **This plugin is free and complete**: back up, schedule, send online and restore on the same site, on a single site or a multisite. Nothing is locked, and there is no trial and no limit set by a paid version.
 
-**VEFbackupRestore Pro**, a separate paid add-on coming soon on [v-images.com](https://v-images.com/plugin-vefbackuprestore/), is made for moving a site to another address: importing a backup from your computer, rewriting the addresses (also inside serialized data) and the table prefix, and replacing a site completely, with an undo.
+**VEFbackupRestore Pro**, a separate paid add-on, is ready: see [v-images.com](https://v-images.com/plugin-vefbackuprestore/). It is made for moving a site to another address: importing a backup from your computer, rewriting the addresses (also inside serialized data) and the table prefix, and replacing a site completely, with an undo.
 
 = Try it and get help =
 
@@ -105,7 +105,7 @@ It is designed for it: the work is cut into short steps and the Gentle profile s
 
 = Can I use it to move my site to a new domain? =
 
-Not with this plugin alone: it restores a backup on the site it was made on. Moving to another address is the job of the Pro add-on, coming soon.
+Not with this plugin alone: it restores a backup on the site it was made on. Moving to another address is the job of the Pro add-on, VEFbackupRestore Pro.
 
 = Can a developer extend it? =
 
@@ -226,7 +226,7 @@ The plugin stores your settings, the email address and key of the optional free 
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.0.1 =
 * First version published on WordPress.org.
 * Backup of the database and of all the files in short, verified, resumable steps.
 * Copies on the server and, if you wish, on Google Drive, Dropbox, WebDAV or SFTP.
@@ -236,5 +236,5 @@ The plugin stores your settings, the email address and key of the optional free 
 
 == Upgrade Notice ==
 
-= 1.0.0 =
+= 1.0.1 =
 First version published on WordPress.org.

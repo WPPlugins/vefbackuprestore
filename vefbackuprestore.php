@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       VEFbackupRestore
  * Description:       Back up the database and all files of your WordPress to your server and, if you wish, to Google Drive, Dropbox, WebDAV (Nextcloud, kDrive…) or SFTP.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      8.3
  * Author:            V-IMAGES.com (Eric Fabre)
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VEFBR_VERSION', '1.0.0' );
+define( 'VEFBR_VERSION', '1.0.1' );
 define( 'VEFBR_PLUGIN_FILE', __FILE__ );
 define( 'VEFBR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VEFBR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
